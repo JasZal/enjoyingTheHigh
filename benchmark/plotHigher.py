@@ -1,4 +1,5 @@
 # # ----------------------------------------------------
+from matplotlib.colors import to_rgba
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -53,8 +54,8 @@ plt.rcParams.update({
     "font.size": 13,
     "axes.labelsize": 13,
     "legend.fontsize": 13,
-    # "font.family": "serif",
-    # "mathtext.fontset": "cm",
+    "font.family": "serif",
+    "mathtext.fontset": "cm",
 })
 
 
@@ -81,7 +82,7 @@ for metric, title in metrics.items():
             (df_fh["#vecLen"] == vl)
         ]
 
-        # show single data points
+        #show single data points
         # ax.scatter(
         #     raw["#degree"],
         #     raw[metric] / divisor,
@@ -104,14 +105,16 @@ for metric, title in metrics.items():
         ax.errorbar(
             subset["#degree"],
             subset["mean"] / divisor,
-            # yerr=subset["std"] / divisor,
+            yerr=subset["std"] / divisor,
             marker="o",
             linewidth=2,
             markersize=4,
             capsize=4,
             color=colors[(nc, vl)],
             label=f"n = {nc}",
-            linestyle="-"
+            linestyle="-",
+            ecolor=to_rgba(colors[(nc, vl)], 0.5),
+            elinewidth=1, 
         )
 
       
@@ -123,7 +126,7 @@ for metric, title in metrics.items():
             (df_nonfh["#vecLen"] == vl)
         ]
 
-        # show single data points
+        #show single data points
         # ax.scatter(
         #     raw["#degree"],
         #     raw[metric] / divisor,
@@ -143,18 +146,22 @@ for metric, title in metrics.items():
         )
 
         # Plot average (if you want standard deviation, uncomment the yerr line)
-        ax.errorbar(
+        eb = ax.errorbar(
             subset["#degree"],
             subset["mean"] / divisor,
-            # yerr=subset["std"] / divisor,
+            yerr=subset["std"] / divisor,
             marker="o",
             linewidth=2,
             markersize=4,
             capsize=4,
             color=colors[(nc, vl)],
            # label=f"n = {nc}",
-            linestyle="--"
+            linestyle="--",
+            ecolor=to_rgba(colors[(nc, vl)], 0.5),
+            elinewidth=1, 
         )
+
+            
 
     # Labels
     ax.set_title(f"{title}")
@@ -179,9 +186,9 @@ for metric, title in metrics.items():
 
 
     fig.savefig(
-        f"results/{filename}.pdf",
+        f"results/{filename}-Full.pdf",
         bbox_inches="tight"
     )
 
 # Show all figures
-plt.show()
+# plt.show()

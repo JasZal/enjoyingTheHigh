@@ -9,4 +9,5 @@ go run .
 echo "Generating plots."
 python3 plotHigher.py
 
-echo "Done."
+python3 plotHigherSparse.py
+echo "Finished generating plots. Please check the folder 'results' for generated plots and data."
