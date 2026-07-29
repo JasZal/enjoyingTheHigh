@@ -4,8 +4,18 @@ This artifact benchmarks an one-time multi-input functional encryption scheme fo
 
 ## Overview
 
-Running the benchmark starts the `benchmark.sh` script, which first executes `main.go` to generate the benchmark data. 
-Once the benchmarks have finished, `plotHigher.py` is executed automatically to generate the figures from the collected data.
+To run the benchmark, start the `benchmark.sh` script, which first executes `main.go` to generate the benchmark data. 
+Once the benchmarks have finished, `plotHigher.py` and `python3 plotHigherSparse.py` are executed automatically to generate the figures from the collected data.
+
+If you whish to use preexisting data, directly move to the folder `benchmark` and start the plotting files.
+
+```
+cd benchmark
+python3 plotHigher.py
+python3 plotHigherSparse.py
+
+``` 
+
 
 The benchmark configuration can be adjusted directly in `main.go`. In particular, it allows configuring:
 - `rounds`: the number of benchmark iterations used for averaging,
@@ -38,4 +48,12 @@ To execute the complete benchmark pipeline, simply run:
 ./benchmark.sh
 ```
 
-This script first executes `main.go` to generate the benchmark data and then runs `plotHigher.py` to automatically generate the corresponding plots.
+This script first executes `main.go` to generate the benchmark data and then runs `plotHigher.py` and `python3 plotHigherSparse.py` to automatically generate the corresponding plots.
+
+If you whish to use preexisting data, you can directly generate the plots displayed in the paper by running
+
+```
+cd benchmark
+python3 plotHigher.py
+python3 plotHigherSparse.py
+``` 
